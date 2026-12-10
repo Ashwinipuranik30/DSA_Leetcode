@@ -1,12 +1,7 @@
 # Write your MySQL query statement below
-#SELECT COUNT(DISTINCT player_id) FROM Activity;
-#(SELECT COUNT(DISTINCT player_id) FROM Activity),2)
 
-SELECT ROUND(COUNT(DISTINCT A1.player_id)/(SELECT COUNT(DISTINCT player_id) FROM Activity),2) AS fraction 
-FROM Activity A1
-INNER JOIN Activity A2 
-ON A1.player_id=A2.player_id AND DATEDIFF(A2.event_date,A1.event_date)=1 
-WHERE A1.event_date in (select MIN(event_date) FROM Activity WHERE player_id=A1.player_id
-GROUP BY player_id)
-
+SELECT ROUND(SUM(result)/COUNT(DISTINCT player_id),2) AS fraction FROM 
+(SELECT player_id,event_date,
+    (CASE WHEN DATEDIFF(event_date, MIN(event_date) OVER (PARTITION BY player_id))=1 THEN 1 ELSE 0 END) as result
+FROM Activity) as table1; 
 
