@@ -1,2 +1,2 @@
 # Write your MySQL query statement below
-SELECT MAX(num) AS num FROM (SELECT num FROM MyNumbers GROUP BY num Having COUNT(num)=1 ) AS Number2
+SELECT MAX(num) as num FROM MyNumbers WHERE num IN (select num from MyNumbers group by num having COUNT(num)=1);
